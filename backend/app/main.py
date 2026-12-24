@@ -11,6 +11,7 @@ from app.core.database import get_db
 from app.core.exceptions import register_exception_handlers
 from app.routers.auth_router import router as auth_router
 from app.routers.learner_router import router as learner_router
+from app.routers.skill_gap_router import router as skill_gap_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -31,6 +32,7 @@ register_exception_handlers(app)
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
 app.include_router(learner_router, prefix=settings.API_V1_PREFIX)
+app.include_router(skill_gap_router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get(f"{settings.API_V1_PREFIX}/health", tags=["Health"])
